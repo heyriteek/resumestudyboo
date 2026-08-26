@@ -1,0 +1,174 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraDesign AI - Premium Creative Design Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark-theme">
+  <div id="maintenance-screen" class="maintenance-overlay hidden">
+    <div class="glass-card maintenance-card">
+      <i class="fa-solid fa-wrench pulse-icon"></i>
+      <h2>Under Maintenance</h2>
+      <p id="maintenance-msg">We are currently upgrading our design engines. We will be back online shortly.</p>
+    </div>
+  </div>
+
+  <div id="broadcast-bar" class="broadcast-banner hidden">
+    <div class="banner-content">
+      <i class="fa-solid fa-bullhorn"></i>
+      <span id="broadcast-msg"></span>
+    </div>
+    <button class="close-banner" onclick="closeBroadcast()">&times;</button>
+  </div>
+
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <header class="navbar-wrapper">
+    <nav class="navbar glass-panel">
+      <div class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+        <span class="logo-text">Aura<span>Design</span></span>
+      </div>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#spotlight">Spotlight</a>
+        <a href="#how-it-works">Process</a>
+      </div>
+      <div class="nav-actions">
+        <a href="admin.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-lock"></i> Admin</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="hero-badge glass-panel">
+        <i class="fa-solid fa-bolt text-gradient"></i> AI-Powered Premium Design Platform
+      </div>
+      <h1 class="hero-title">High-End Custom Designs <br><span class="text-gradient">Engineered In Minutes</span></h1>
+      <p class="hero-subtitle">Select your service, submit your reference asset, and connect directly with our elite design studio on WhatsApp with instant serial tracking.</p>
+      <div class="hero-cta">
+        <a href="#services" class="btn btn-primary btn-lg"><i class="fa-solid fa-layer-group"></i> Explore Catalog</a>
+      </div>
+    </section>
+
+    <section id="spotlight" class="section-container spotlight-section">
+      <div class="section-header">
+        <div class="badge-tag">Curated</div>
+        <h2>Studio Spotlight</h2>
+        <p>Hand-picked, high-demand design disciplines this week</p>
+      </div>
+      <div id="spotlight-grid" class="cards-grid spotlight-grid">
+      </div>
+    </section>
+
+    <section id="services" class="section-container">
+      <div class="section-header">
+        <div class="badge-tag">Catalog</div>
+        <h2>Design Services</h2>
+        <p>Tap any service below to launch an instant production order</p>
+      </div>
+      <div id="services-grid" class="cards-grid">
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section-container flow-section">
+      <div class="section-header">
+        <div class="badge-tag">Seamless</div>
+        <h2>Request Workflow</h2>
+      </div>
+      <div class="flow-steps">
+        <div class="flow-step glass-card">
+          <div class="step-num">01</div>
+          <i class="fa-solid fa-hand-pointer"></i>
+          <h3>Pick Service</h3>
+          <p>Choose from professional resumes, biodata, branding, cards, or editing.</p>
+        </div>
+        <div class="flow-step glass-card">
+          <div class="step-num">02</div>
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <h3>Upload Asset</h3>
+          <p>Instant direct ImgBB cloud synchronization with fast CDN generation.</p>
+        </div>
+        <div class="flow-step glass-card">
+          <div class="step-num">03</div>
+          <i class="fa-brands fa-whatsapp"></i>
+          <h3>WhatsApp Launch</h3>
+          <p>Auto-generated unique serial track code launched into priority chat.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="order-modal" class="modal-overlay hidden">
+    <div class="modal-card glass-panel">
+      <button class="modal-close" onclick="closeOrderModal()">&times;</button>
+      <div class="modal-header">
+        <div class="selected-badge" id="modal-service-badge"><i class="fa-solid fa-palette"></i> Service</div>
+        <h3 id="modal-service-title">Request Design</h3>
+        <p id="modal-service-desc">Complete the parameters below to dispatch your order.</p>
+      </div>
+
+      <form id="order-form" onsubmit="handleOrderSubmit(event)">
+        <div class="form-group">
+          <label><i class="fa-solid fa-image"></i> Reference Photo / Asset</label>
+          <div class="upload-dropzone" id="dropzone" onclick="document.getElementById('asset-file').click()">
+            <input type="file" id="asset-file" accept="image/*" required onchange="handleFileSelect(event)" style="display:none;" />
+            <div id="upload-preview" class="upload-preview-container hidden">
+              <img id="preview-img" src="" alt="Preview" />
+              <button type="button" class="btn-remove-img" onclick="removeFile(event)"><i class="fa-solid fa-trash"></i></button>
+            </div>
+            <div id="upload-placeholder" class="upload-placeholder">
+              <i class="fa-solid fa-cloud-arrow-up cloud-icon"></i>
+              <p class="primary-text">Click or drag reference asset here</p>
+              <p class="sub-text">PNG, JPG, WEBP up to 32MB</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="user-name"><i class="fa-solid fa-user"></i> Full Name</label>
+            <input type="text" id="user-name" class="form-input" placeholder="e.g. Alexander Vance" required />
+          </div>
+          <div class="form-group">
+            <label for="user-whatsapp"><i class="fa-brands fa-whatsapp"></i> WhatsApp Number</label>
+            <input type="tel" id="user-whatsapp" class="form-input" placeholder="e.g. 9876543210" pattern="[0-9]{10,15}" required />
+          </div>
+        </div>
+
+        <div id="upload-status" class="upload-status hidden">
+          <div class="spinner"></div>
+          <span id="status-text">Uploading asset to ImgBB cloud engine...</span>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeOrderModal()">Cancel</button>
+          <button type="submit" id="submit-btn" class="btn btn-primary"><i class="fa-brands fa-whatsapp"></i> Generate Serial & Send</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer-wrapper">
+    <div class="footer-content">
+      <div class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+        <span class="logo-text">Aura<span>Design</span></span>
+      </div>
+      <p>&copy; 2026 AuraDesign Studio. High-precision automated design dispatch system.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
